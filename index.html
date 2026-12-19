@@ -67,7 +67,7 @@ var W=900,H=560;cv.width=W;cv.height=H;
 var DOOR={x:W*0.30,y:H*0.10,w:W*0.34,h:H*0.72};
 var LOCK={x:DOOR.x+DOOR.w*0.80,y:DOOR.y+DOOR.h*0.46,w:34,h:46};
 var KEYS=[];var RIGHT=2;   /* index of the correct key */
-var RING={x:W*0.72,y:H*0.70};
+var RING={x:W*0.70,y:H*0.885};
 for(var i=0;i<4;i++){
   KEYS.push({i:i,x:RING.x+i*74-70,y:RING.y,taken:false});
 }
@@ -108,7 +108,8 @@ function drawScene(){
   }
   /* door panel, hinged at the left: shifts right when open */
   S.save();
-  S.translate(DOOR.x+doorOpen*DOOR.w*0.72,0);
+  S.beginPath();S.rect(DOOR.x-4,DOOR.y-4,DOOR.w+8,DOOR.h+8);S.clip();
+  S.translate(DOOR.x,0);S.scale(1-doorOpen*0.62,1);S.translate(-DOOR.x,0);
   var dg=S.createLinearGradient(DOOR.x,0,DOOR.x+DOOR.w,0);
   dg.addColorStop(0,"#6b4a2a");dg.addColorStop(0.45,"#4e3420");dg.addColorStop(1,"#33200f");
   S.fillStyle=dg;S.fillRect(DOOR.x,DOOR.y,DOOR.w,DOOR.h);
